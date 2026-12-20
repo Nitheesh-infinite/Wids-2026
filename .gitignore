@@ -11,3 +11,7 @@ __pycache__/
 venv/
 .ipynb_checkpoints/
 .DS_Store
+setup/api-key
+.env
+setup/api-key
+.env

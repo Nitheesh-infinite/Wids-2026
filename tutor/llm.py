@@ -42,7 +42,16 @@ def chat(messages: list[dict], model: str | None = None, temperature: float = 0.
     model = model or config.LLM_MODEL
     if not model:
         raise RuntimeError("LLM_MODEL is not set in your .env")
-    raise NotImplementedError("Task 0: implement chat()")
+
+    client = get_client()
+    response = client.chat.completions.create(
+        model=model,
+        messages=messages,
+        temperature=temperature,
+        max_tokens=max_tokens,
+    )
+    content = response.choices[0].message.content
+    return content if content is not None else ""
 
 
 def ask(question: str, system: str = "You are a helpful tutor for data structures and algorithms.") -> str:
